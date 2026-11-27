@@ -1,0 +1,16 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+.env*
+**/.env*
+Key_Gro*
+**/Key_Gro*
+secrets
+**/secrets
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+data/youflow.sqlite3*
+*.zip
+**/*.pem
+**/*.key

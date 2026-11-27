@@ -1,0 +1,6 @@
+producer_id,daily_capacity,initial_backlog
+P01,150,20
+P02,240,10
+P03,180,15
+P04,300,20
+P05,200,5

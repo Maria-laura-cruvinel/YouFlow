@@ -1,0 +1,16 @@
+product_id,product_name,producer_id,dispatch_deadline_hours
+PR01,Garrafa térmica Aurora,P01,48
+PR02,Caneca de cerâmica Horizonte,P01,48
+PR03,Kit organizador Linha Clara,P01,48
+PR04,Mochila urbana Trilha,P02,48
+PR05,Bolsa transversal Brisa,P02,48
+PR06,Necessaire compacta Orla,P02,48
+PR07,Luminária de mesa Lua,P03,48
+PR08,Suporte ajustável para notebook,P03,48
+PR09,Carregador portátil Pulso,P03,48
+PR10,Kit de cadernos Estação,P04,48
+PR11,Planner semanal Rota,P04,48
+PR12,Estojo de lápis Íris,P04,48
+PR13,Vela aromática Bosque,P05,48
+PR14,Difusor de ambiente Lavanda,P05,48
+PR15,Kit de toalhas Nuvem,P05,48

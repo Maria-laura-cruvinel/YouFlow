@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: youflow-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /_stcore/health
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - key: YOUFLOW_PUBLIC
+        value: "true"
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_ENABLED
+        value: "false"
+      - key: GROQ_GLOBAL_DAILY
+        value: "100"

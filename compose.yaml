@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: .
+    command: ["python", "-m", "operations_backend"]
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_ENABLED: ${GROQ_ENABLED:-false}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      GROQ_GLOBAL_DAILY: ${GROQ_GLOBAL_DAILY:-100}
+      GROQ_SUMMARY_AT_END: ${GROQ_SUMMARY_AT_END:-false}
+      YOUFLOW_PUBLIC: ${YOUFLOW_PUBLIC:-true}
+    volumes:
+      - operational:/runtime
+  frontend:
+    build: .
+    command: ["python", "-m", "streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
+    depends_on: [backend]
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - operational:/runtime
+volumes:
+  operational:

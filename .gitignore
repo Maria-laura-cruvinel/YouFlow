@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+Key_Groq*
+Key_Grog*
+*.pem
+*.key
+secrets/
+.streamlit/secrets.toml
+data/youflow.sqlite3*

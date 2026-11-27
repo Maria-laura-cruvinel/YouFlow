@@ -1,0 +1,1505 @@
+{
+  "stages": {
+    "before": {
+      "winner": "Baseline · Estatístico · base",
+      "coverage": {
+        "coverage_80": 0.7055555555555556,
+        "at_or_below_p10": 0.16944444444444445,
+        "at_or_below_p50": 0.5055555555555555,
+        "at_or_below_p90": 0.8638888888888889,
+        "width": 279.88055555555553,
+        "p50_mae": 145.7138888888889
+      },
+      "candidates": [
+        {
+          "stage": "before",
+          "family": "Baseline",
+          "loss": "Estatístico",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "Baseline · Estatístico · base",
+          "train_seconds": 0.0,
+          "peak_rss_delta_mib": 0.0,
+          "params": {},
+          "validation": {
+            "mae": 117.08852596619836,
+            "rmse": 291.6062773482324,
+            "wape": 0.6973879198880161
+          },
+          "test": {
+            "mae": 145.72418722579573,
+            "rmse": 324.02341168766253,
+            "wape": 0.6932003250741482
+          },
+          "batch_ms_per_record": 0.0002624999996004152,
+          "model_kib": 0.0,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 84.34764653781646,
+              "rmse": 113.7473619853012,
+              "wape": 2.324376555535657
+            },
+            "Normal": {
+              "mae": 55.74327724186414,
+              "rmse": 101.15272974032825,
+              "wape": 0.36250684672624023
+            },
+            "Viral": {
+              "mae": 295.23542972026297,
+              "rmse": 536.084806898036,
+              "wape": 0.6910464377013944
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "Random Forest",
+          "loss": "Original",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "Random Forest · Original · base",
+          "train_seconds": 0.2720374999989872,
+          "peak_rss_delta_mib": 0.71484375,
+          "params": {},
+          "validation": {
+            "mae": 131.83463467782224,
+            "rmse": 295.6213452283809,
+            "wape": 0.785216833916797
+          },
+          "test": {
+            "mae": 155.597607623785,
+            "rmse": 313.9554641147685,
+            "wape": 0.7401675331936548
+          },
+          "batch_ms_per_record": 0.02482148148138313,
+          "model_kib": 1242.5810546875,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 139.0120544207702,
+              "rmse": 195.23864482098904,
+              "wape": 3.830769126292327
+            },
+            "Normal": {
+              "mae": 77.69289062503968,
+              "rmse": 123.84979702306394,
+              "wape": 0.505248456622461
+            },
+            "Viral": {
+              "mae": 251.7852753645662,
+              "rmse": 490.1100220486587,
+              "wape": 0.5893442998057841
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "Random Forest",
+          "loss": "Convencional",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "Random Forest · Convencional · base",
+          "train_seconds": 1.704794799999945,
+          "peak_rss_delta_mib": 0.40234375,
+          "params": {
+            "n_estimators": 100,
+            "min_samples_leaf": 14,
+            "max_depth": 6
+          },
+          "validation": {
+            "mae": 129.0682329423649,
+            "rmse": 292.47166409808676,
+            "wape": 0.7687399405923209
+          },
+          "test": {
+            "mae": 154.46294530169777,
+            "rmse": 312.1959264778509,
+            "wape": 0.7347700195379325
+          },
+          "batch_ms_per_record": 0.03716231481458063,
+          "model_kib": 452.6376953125,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 137.46490762940638,
+              "rmse": 188.3446678888632,
+              "wape": 3.7881342469871178
+            },
+            "Normal": {
+              "mae": 75.9865392646491,
+              "rmse": 119.27943085449881,
+              "wape": 0.4941517992017223
+            },
+            "Viral": {
+              "mae": 251.62102520603807,
+              "rmse": 490.427895342248,
+              "wape": 0.5889598456532107
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "XGBoost",
+          "loss": "Convencional",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "XGBoost · Convencional · base",
+          "train_seconds": 1.3154271999992488,
+          "peak_rss_delta_mib": 18.75390625,
+          "params": {
+            "n_estimators": 60,
+            "max_depth": 3,
+            "learning_rate": 0.1
+          },
+          "validation": {
+            "mae": 139.18732068737347,
+            "rmse": 305.44741161160016,
+            "wape": 0.8290099755545263
+          },
+          "test": {
+            "mae": 157.73092339750792,
+            "rmse": 309.02222402070794,
+            "wape": 0.7503155752996585
+          },
+          "batch_ms_per_record": 0.004780277777172159,
+          "model_kib": 78.2001953125,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 139.92644505028252,
+              "rmse": 201.00003220364258,
+              "wape": 3.855967080581271
+            },
+            "Normal": {
+              "mae": 85.04387170170236,
+              "rmse": 135.60378231641468,
+              "wape": 0.5530529830567975
+            },
+            "Viral": {
+              "mae": 249.59610915086307,
+              "rmse": 475.27616775063365,
+              "wape": 0.584220200997761
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "LightGBM",
+          "loss": "Convencional",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "LightGBM · Convencional · base",
+          "train_seconds": 0.4212691000011546,
+          "peak_rss_delta_mib": 2.74609375,
+          "params": {
+            "num_leaves": 12,
+            "n_estimators": 60,
+            "learning_rate": 0.1
+          },
+          "validation": {
+            "mae": 138.3421736355237,
+            "rmse": 300.931103915282,
+            "wape": 0.8239762172112095
+          },
+          "test": {
+            "mae": 157.1234713239403,
+            "rmse": 309.1560374918943,
+            "wape": 0.7474259659432406
+          },
+          "batch_ms_per_record": 0.006601574073607076,
+          "model_kib": 70.3037109375,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 132.18135109694077,
+              "rmse": 187.39539835894212,
+              "wape": 3.6425347496922607
+            },
+            "Normal": {
+              "mae": 87.305439861613,
+              "rmse": 138.88604681425122,
+              "wape": 0.5677602981424984
+            },
+            "Viral": {
+              "mae": 252.49613805273137,
+              "rmse": 479.58441407434276,
+              "wape": 0.5910081892949854
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "CatBoost",
+          "loss": "Convencional",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "CatBoost · Convencional · base",
+          "train_seconds": 2.706775499998912,
+          "peak_rss_delta_mib": 10.3515625,
+          "params": {
+            "learning_rate": 0.1,
+            "iterations": 100,
+            "depth": 6
+          },
+          "validation": {
+            "mae": 136.86108668071128,
+            "rmse": 300.11429863230865,
+            "wape": 0.8151547537751758
+          },
+          "test": {
+            "mae": 155.33515429553367,
+            "rmse": 304.28853920972676,
+            "wape": 0.7389190600614718
+          },
+          "batch_ms_per_record": 0.00319527777753171,
+          "model_kib": 115.4306640625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 133.44708067600698,
+              "rmse": 189.9284001042624,
+              "wape": 3.6774145866526258
+            },
+            "Normal": {
+              "mae": 86.76929717017211,
+              "rmse": 143.54792310485075,
+              "wape": 0.5642736822475221
+            },
+            "Viral": {
+              "mae": 246.6256463175695,
+              "rmse": 467.9209523897991,
+              "wape": 0.5772673506531499
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "Random Forest",
+          "loss": "Poisson",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "Random Forest · Poisson · base",
+          "train_seconds": 1.8818219999993744,
+          "peak_rss_delta_mib": 0.51953125,
+          "params": {
+            "n_estimators": 70,
+            "min_samples_leaf": 8,
+            "max_depth": 10
+          },
+          "validation": {
+            "mae": 129.81630339522764,
+            "rmse": 290.623031399642,
+            "wape": 0.7731955035328113
+          },
+          "test": {
+            "mae": 154.44928549008606,
+            "rmse": 313.2427850309175,
+            "wape": 0.7347050407171207
+          },
+          "batch_ms_per_record": 0.027531388887938293,
+          "model_kib": 666.7646484375,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 136.60246789273455,
+              "rmse": 190.46936167195068,
+              "wape": 3.7643679086627446
+            },
+            "Normal": {
+              "mae": 77.25592068757199,
+              "rmse": 119.30129561035417,
+              "wape": 0.5024067759394563
+            },
+            "Viral": {
+              "mae": 251.0439910902935,
+              "rmse": 491.6440105208988,
+              "wape": 0.5876092036571084
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "XGBoost",
+          "loss": "Poisson",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "XGBoost · Poisson · base",
+          "train_seconds": 1.4847485000009328,
+          "peak_rss_delta_mib": 17.3984375,
+          "params": {
+            "n_estimators": 100,
+            "max_depth": 5,
+            "learning_rate": 0.1
+          },
+          "validation": {
+            "mae": 132.35667175849278,
+            "rmse": 303.76370609607744,
+            "wape": 0.7883261253763064
+          },
+          "test": {
+            "mae": 153.8485236565272,
+            "rmse": 314.5428457934931,
+            "wape": 0.7318472563901451
+          },
+          "batch_ms_per_record": 0.007751018519128492,
+          "model_kib": 265.14453125,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 132.39858906548304,
+              "rmse": 192.4434475949881,
+              "wape": 3.648521198179895
+            },
+            "Normal": {
+              "mae": 77.66660450762652,
+              "rmse": 126.4494640652933,
+              "wape": 0.5050775140800127
+            },
+            "Viral": {
+              "mae": 252.6685767017427,
+              "rmse": 491.53409084245527,
+              "wape": 0.5914118099384638
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "LightGBM",
+          "loss": "Poisson",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "LightGBM · Poisson · base",
+          "train_seconds": 0.41215639999973064,
+          "peak_rss_delta_mib": 5.44921875,
+          "params": {
+            "num_leaves": 12,
+            "n_estimators": 60,
+            "learning_rate": 0.1
+          },
+          "validation": {
+            "mae": 136.5476292949902,
+            "rmse": 308.32109069406334,
+            "wape": 0.8132877784042102
+          },
+          "test": {
+            "mae": 149.1120629087411,
+            "rmse": 304.5072894622846,
+            "wape": 0.7093162257316666
+          },
+          "batch_ms_per_record": 0.008654166665817482,
+          "model_kib": 86.67578125,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 130.01112333462387,
+              "rmse": 171.95847011930672,
+              "wape": 3.5827295655767752
+            },
+            "Normal": {
+              "mae": 76.10007586969142,
+              "rmse": 119.40745963663272,
+              "wape": 0.4948901446797486
+            },
+            "Viral": {
+              "mae": 242.49506820944865,
+              "rmse": 481.52648146044555,
+              "wape": 0.5675990622300129
+            }
+          }
+        },
+        {
+          "stage": "before",
+          "family": "CatBoost",
+          "loss": "Poisson",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion"
+          ],
+          "name": "CatBoost · Poisson · base",
+          "train_seconds": 1.6882239999995363,
+          "peak_rss_delta_mib": 1.22265625,
+          "params": {
+            "learning_rate": 0.025,
+            "iterations": 50,
+            "depth": 6
+          },
+          "validation": {
+            "mae": 672.4676625740406,
+            "rmse": 3544.9594910238725,
+            "wape": 4.005267130357854
+          },
+          "test": {
+            "mae": 900.8133359006905,
+            "rmse": 3875.0664597431405,
+            "wape": 4.285109487760787
+          },
+          "batch_ms_per_record": 0.004265185185027399,
+          "model_kib": 61.681640625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 794.1811784448232,
+              "rmse": 3713.291262118083,
+              "wape": 21.885330389120004
+            },
+            "Normal": {
+              "mae": 909.3291582149283,
+              "rmse": 4239.779889447947,
+              "wape": 5.913503153940083
+            },
+            "Viral": {
+              "mae": 988.966287078503,
+              "rmse": 3612.7792497183027,
+              "wape": 2.314836096534618
+            }
+          }
+        }
+      ]
+    },
+    "during": {
+      "winner": "Baseline · Estatístico · base",
+      "coverage": {
+        "coverage_80": 0.7966183574879228,
+        "at_or_below_p10": 0.1497584541062802,
+        "at_or_below_p50": 0.5477053140096618,
+        "at_or_below_p90": 0.8940821256038647,
+        "width": 75.67427536231884,
+        "p50_mae": 40.6262077294686
+      },
+      "candidates": [
+        {
+          "stage": "during",
+          "family": "Baseline",
+          "loss": "Estatístico",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "Baseline · Estatístico · base",
+          "train_seconds": 0.0,
+          "peak_rss_delta_mib": 0.0,
+          "params": {},
+          "validation": {
+            "mae": 34.213769218088316,
+            "rmse": 117.98915542487754,
+            "wape": 0.4081826860258005
+          },
+          "test": {
+            "mae": 41.2983244124877,
+            "rmse": 126.26163269148577,
+            "wape": 0.39139103278824167
+          },
+          "batch_ms_per_record": 4.718599030461658e-05,
+          "model_kib": 0.0,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 8.213909347128752,
+              "rmse": 15.899223740594074,
+              "wape": 0.5160984092148972
+            },
+            "Normal": {
+              "mae": 28.636494773474997,
+              "rmse": 51.36844986130329,
+              "wape": 0.4236094925799794
+            },
+            "Viral": {
+              "mae": 84.58047553059802,
+              "rmse": 209.91691662316137,
+              "wape": 0.37340904481368015
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "Random Forest",
+          "loss": "Original",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "Random Forest · Original · base",
+          "train_seconds": 3.3478875999990123,
+          "peak_rss_delta_mib": 8.89453125,
+          "params": {},
+          "validation": {
+            "mae": 43.404023005348606,
+            "rmse": 125.13957071653019,
+            "wape": 0.5178257496774789
+          },
+          "test": {
+            "mae": 49.92801210835589,
+            "rmse": 131.81728444300805,
+            "wape": 0.4731760065850121
+          },
+          "batch_ms_per_record": 0.014968325281854676,
+          "model_kib": 11030.8935546875,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 13.596877351786157,
+              "rmse": 39.67679958909329,
+              "wape": 0.8543224030101905
+            },
+            "Normal": {
+              "mae": 58.51228658667661,
+              "rmse": 137.45488060677576,
+              "wape": 0.8655514659439103
+            },
+            "Viral": {
+              "mae": 74.047299806983,
+              "rmse": 173.7019055520874,
+              "wape": 0.326906786920996
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "Random Forest",
+          "loss": "Convencional",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "Random Forest · Convencional · base",
+          "train_seconds": 13.364597600000707,
+          "peak_rss_delta_mib": 4.2421875,
+          "params": {
+            "n_estimators": 40,
+            "min_samples_leaf": 3,
+            "max_depth": 10
+          },
+          "validation": {
+            "mae": 44.1831153728575,
+            "rmse": 128.03479890771177,
+            "wape": 0.527120604424551
+          },
+          "test": {
+            "mae": 50.70879391785226,
+            "rmse": 138.6391606246168,
+            "wape": 0.48057560458682963
+          },
+          "batch_ms_per_record": 0.006966135265685629,
+          "model_kib": 2902.44921875,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 14.061586355847217,
+              "rmse": 38.800760086121294,
+              "wape": 0.8835211155364723
+            },
+            "Normal": {
+              "mae": 63.29021584464046,
+              "rmse": 170.11944359361124,
+              "wape": 0.9362296758491199
+            },
+            "Viral": {
+              "mae": 70.95469108736422,
+              "rmse": 158.81023565458898,
+              "wape": 0.3132534223503802
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "XGBoost",
+          "loss": "Convencional",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "XGBoost · Convencional · base",
+          "train_seconds": 3.041520799999489,
+          "peak_rss_delta_mib": 18.18359375,
+          "params": {
+            "n_estimators": 160,
+            "max_depth": 7,
+            "learning_rate": 0.05
+          },
+          "validation": {
+            "mae": 55.64599331824946,
+            "rmse": 154.09672067155043,
+            "wape": 0.6638768992224451
+          },
+          "test": {
+            "mae": 65.18111009607722,
+            "rmse": 162.80923897295827,
+            "wape": 0.6177321322768652
+          },
+          "batch_ms_per_record": 0.003242681159404663,
+          "model_kib": 1181.9912109375,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 28.42539499957031,
+              "rmse": 66.0156454358161,
+              "wape": 1.7860315375542186
+            },
+            "Normal": {
+              "mae": 85.57581679242925,
+              "rmse": 207.50376300905143,
+              "wape": 1.265892652551039
+            },
+            "Viral": {
+              "mae": 77.39222997538506,
+              "rmse": 171.549783456793,
+              "wape": 0.34167410965494804
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "LightGBM",
+          "loss": "Convencional",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "LightGBM · Convencional · base",
+          "train_seconds": 1.1039622999996936,
+          "peak_rss_delta_mib": 2.03125,
+          "params": {
+            "num_leaves": 12,
+            "n_estimators": 60,
+            "learning_rate": 0.1
+          },
+          "validation": {
+            "mae": 45.75172089665475,
+            "rmse": 130.90397417878194,
+            "wape": 0.545834637711476
+          },
+          "test": {
+            "mae": 52.39445256547037,
+            "rmse": 137.56573359280694,
+            "wape": 0.49655086964674056
+          },
+          "batch_ms_per_record": 0.002385567632815959,
+          "model_kib": 71.7900390625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 18.140810191364363,
+              "rmse": 40.53141805174879,
+              "wape": 1.139827929182743
+            },
+            "Normal": {
+              "mae": 57.60678397264284,
+              "rmse": 139.35209584897467,
+              "wape": 0.8521566875014039
+            },
+            "Viral": {
+              "mae": 78.13370022788729,
+              "rmse": 184.7504963839098,
+              "wape": 0.34494758024030137
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "CatBoost",
+          "loss": "Convencional",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "CatBoost · Convencional · base",
+          "train_seconds": 4.8728843000008055,
+          "peak_rss_delta_mib": 0.3046875,
+          "params": {
+            "learning_rate": 0.1,
+            "iterations": 100,
+            "depth": 6
+          },
+          "validation": {
+            "mae": 47.520289848224884,
+            "rmse": 133.51480333589285,
+            "wape": 0.5669343072764437
+          },
+          "test": {
+            "mae": 54.393971702043146,
+            "rmse": 142.99097699403754,
+            "wape": 0.5155006423330734
+          },
+          "batch_ms_per_record": 0.0003455636070669063,
+          "model_kib": 116.173828125,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 20.80687020979792,
+              "rmse": 47.789858372948416,
+              "wape": 1.3073424799570312
+            },
+            "Normal": {
+              "mae": 65.46365814777256,
+              "rmse": 168.62987758009967,
+              "wape": 0.9683806356109432
+            },
+            "Viral": {
+              "mae": 73.42936585803972,
+              "rmse": 169.27581686233398,
+              "wape": 0.3241787090261231
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "Random Forest",
+          "loss": "Poisson",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "Random Forest · Poisson · base",
+          "train_seconds": 16.68531660000008,
+          "peak_rss_delta_mib": 1.72265625,
+          "params": {
+            "n_estimators": 40,
+            "min_samples_leaf": 3,
+            "max_depth": 10
+          },
+          "validation": {
+            "mae": 43.71590647520601,
+            "rmse": 127.53462895109912,
+            "wape": 0.5215466326834395
+          },
+          "test": {
+            "mae": 50.052407401563514,
+            "rmse": 137.46110298307553,
+            "wape": 0.4743549212982639
+          },
+          "batch_ms_per_record": 0.006728180354232625,
+          "model_kib": 3574.64453125,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 13.422745895056414,
+              "rmse": 37.72443233210263,
+              "wape": 0.8433813317109428
+            },
+            "Normal": {
+              "mae": 62.566730527733085,
+              "rmse": 168.4215499810128,
+              "wape": 0.9255274146118936
+            },
+            "Viral": {
+              "mae": 70.35218928843852,
+              "rmse": 157.90568492681388,
+              "wape": 0.3105934748882264
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "XGBoost",
+          "loss": "Poisson",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "XGBoost · Poisson · base",
+          "train_seconds": 3.6800316000008024,
+          "peak_rss_delta_mib": 18.01171875,
+          "params": {
+            "n_estimators": 100,
+            "max_depth": 5,
+            "learning_rate": 0.1
+          },
+          "validation": {
+            "mae": 52.90637762802451,
+            "rmse": 143.0569068098557,
+            "wape": 0.6311922895851287
+          },
+          "test": {
+            "mae": 60.35517354919283,
+            "rmse": 147.88524623739727,
+            "wape": 0.5719959355636528
+          },
+          "batch_ms_per_record": 0.0024918599033174472,
+          "model_kib": 281.4951171875,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 22.349760547718066,
+              "rmse": 49.28913228581978,
+              "wape": 1.4042857520753156
+            },
+            "Normal": {
+              "mae": 79.87800419073487,
+              "rmse": 174.79973369295837,
+              "wape": 1.181606935178421
+            },
+            "Viral": {
+              "mae": 74.61092233351954,
+              "rmse": 174.69112937344107,
+              "wape": 0.3293950887181802
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "LightGBM",
+          "loss": "Poisson",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "LightGBM · Poisson · base",
+          "train_seconds": 1.6873445000001084,
+          "peak_rss_delta_mib": 4.703125,
+          "params": {
+            "num_leaves": 24,
+            "n_estimators": 100,
+            "learning_rate": 0.1
+          },
+          "validation": {
+            "mae": 44.066531229695585,
+            "rmse": 139.48455319158518,
+            "wape": 0.5257297132777584
+          },
+          "test": {
+            "mae": 50.87369127372035,
+            "rmse": 142.29621015731107,
+            "wape": 0.48213836402889904
+          },
+          "batch_ms_per_record": 0.007602395330115758,
+          "model_kib": 268.107421875,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 15.226451484257078,
+              "rmse": 36.158610298969904,
+              "wape": 0.9567122130170388
+            },
+            "Normal": {
+              "mae": 54.02471651236424,
+              "rmse": 129.6121090756895,
+              "wape": 0.7991684362772568
+            },
+            "Viral": {
+              "mae": 80.02667005505353,
+              "rmse": 202.66096126749216,
+              "wape": 0.35330473418852615
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "CatBoost",
+          "loss": "Poisson",
+          "extended": false,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales"
+          ],
+          "name": "CatBoost · Poisson · base",
+          "train_seconds": 3.5616531999985455,
+          "peak_rss_delta_mib": 1.83984375,
+          "params": {
+            "learning_rate": 0.025,
+            "iterations": 50,
+            "depth": 6
+          },
+          "validation": {
+            "mae": 13416.857960323932,
+            "rmse": 134505.47761344662,
+            "wape": 160.06798565111924
+          },
+          "test": {
+            "mae": 17865.079729153134,
+            "rmse": 157739.29252648895,
+            "wape": 169.31030751269967
+          },
+          "batch_ms_per_record": 0.0006067954911747287,
+          "model_kib": 60.2841796875,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 138.05422076712549,
+              "rmse": 2500.1583909737333,
+              "wape": 8.67425737395332
+            },
+            "Normal": {
+              "mae": 19846.398541383525,
+              "rmse": 163566.5619854066,
+              "wape": 293.580722157474
+            },
+            "Viral": {
+              "mae": 31931.246469133355,
+              "rmse": 213460.0201204357,
+              "wape": 140.9712604351088
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "Random Forest",
+          "loss": "Convencional",
+          "extended": true,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales",
+            "click_growth",
+            "click_acceleration",
+            "recent_conversion",
+            "historical_deviation",
+            "remaining_hours"
+          ],
+          "name": "Random Forest · Convencional · com novos",
+          "train_seconds": 23.344965299998876,
+          "peak_rss_delta_mib": 1.29296875,
+          "params": {
+            "n_estimators": 40,
+            "min_samples_leaf": 3,
+            "max_depth": 10
+          },
+          "validation": {
+            "mae": 37.69812312410506,
+            "rmse": 131.0009789824618,
+            "wape": 0.4497522929099926
+          },
+          "test": {
+            "mae": 46.26504430977714,
+            "rmse": 135.20881669081115,
+            "wape": 0.43846145653604435
+          },
+          "batch_ms_per_record": 0.003832101449237987,
+          "model_kib": 1797.7587890625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 9.940700938071348,
+              "rmse": 23.103222291201615,
+              "wape": 0.6245966109198698
+            },
+            "Normal": {
+              "mae": 34.06466889195485,
+              "rmse": 78.51418633378418,
+              "wape": 0.503906543673499
+            },
+            "Viral": {
+              "mae": 92.01463277143921,
+              "rmse": 216.8926758726833,
+              "wape": 0.4062296400737879
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "XGBoost",
+          "loss": "Convencional",
+          "extended": true,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales",
+            "click_growth",
+            "click_acceleration",
+            "recent_conversion",
+            "historical_deviation",
+            "remaining_hours"
+          ],
+          "name": "XGBoost · Convencional · com novos",
+          "train_seconds": 4.716059899999891,
+          "peak_rss_delta_mib": 32.0078125,
+          "params": {
+            "n_estimators": 160,
+            "max_depth": 7,
+            "learning_rate": 0.05
+          },
+          "validation": {
+            "mae": 40.19223925791161,
+            "rmse": 133.83428567003946,
+            "wape": 0.47950800372536845
+          },
+          "test": {
+            "mae": 48.127541274063574,
+            "rmse": 136.42144950261695,
+            "wape": 0.45611264749324
+          },
+          "batch_ms_per_record": 0.005098462157846827,
+          "model_kib": 1096.884765625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 11.323767310010595,
+              "rmse": 24.443321956993614,
+              "wape": 0.7114977835808488
+            },
+            "Normal": {
+              "mae": 41.45334193958445,
+              "rmse": 96.30118269044435,
+              "wape": 0.6132045588567284
+            },
+            "Viral": {
+              "mae": 88.56067426987285,
+              "rmse": 211.4699700546432,
+              "wape": 0.39098097497933115
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "LightGBM",
+          "loss": "Convencional",
+          "extended": true,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales",
+            "click_growth",
+            "click_acceleration",
+            "recent_conversion",
+            "historical_deviation",
+            "remaining_hours"
+          ],
+          "name": "LightGBM · Convencional · com novos",
+          "train_seconds": 2.180378200000632,
+          "peak_rss_delta_mib": 4.85546875,
+          "params": {
+            "num_leaves": 40,
+            "n_estimators": 160,
+            "learning_rate": 0.05
+          },
+          "validation": {
+            "mae": 38.60649439619989,
+            "rmse": 127.7829273639391,
+            "wape": 0.46058949191571674
+          },
+          "test": {
+            "mae": 45.96518513268965,
+            "rmse": 131.94015998094062,
+            "wape": 0.4356196416517626
+          },
+          "batch_ms_per_record": 0.014334255233507431,
+          "model_kib": 542.939453125,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 10.268193620057758,
+              "rmse": 24.2795025357343,
+              "wape": 0.6451737131326899
+            },
+            "Normal": {
+              "mae": 36.66355306691172,
+              "rmse": 85.51017864758046,
+              "wape": 0.5423509138848752
+            },
+            "Viral": {
+              "mae": 88.1264419380662,
+              "rmse": 207.89533581659225,
+              "wape": 0.38906390985017514
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "CatBoost",
+          "loss": "Convencional",
+          "extended": true,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales",
+            "click_growth",
+            "click_acceleration",
+            "recent_conversion",
+            "historical_deviation",
+            "remaining_hours"
+          ],
+          "name": "CatBoost · Convencional · com novos",
+          "train_seconds": 7.0717598000010184,
+          "peak_rss_delta_mib": 0.30859375,
+          "params": {
+            "learning_rate": 0.1,
+            "iterations": 100,
+            "depth": 6
+          },
+          "validation": {
+            "mae": 37.91421308122012,
+            "rmse": 124.68021791987579,
+            "wape": 0.4523303245368557
+          },
+          "test": {
+            "mae": 46.263713342907096,
+            "rmse": 129.65645469940262,
+            "wape": 0.4384488427434684
+          },
+          "batch_ms_per_record": 0.00034500402580599313,
+          "model_kib": 116.7822265625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 10.268283246128913,
+              "rmse": 21.471325980133482,
+              "wape": 0.6451793445404389
+            },
+            "Normal": {
+              "mae": 39.14843817979056,
+              "rmse": 82.99719883739567,
+              "wape": 0.5791089364750269
+            },
+            "Viral": {
+              "mae": 86.42053864174461,
+              "rmse": 204.97640250479958,
+              "wape": 0.3815326242144789
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "Random Forest",
+          "loss": "Poisson",
+          "extended": true,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales",
+            "click_growth",
+            "click_acceleration",
+            "recent_conversion",
+            "historical_deviation",
+            "remaining_hours"
+          ],
+          "name": "Random Forest · Poisson · com novos",
+          "train_seconds": 28.210673000001407,
+          "peak_rss_delta_mib": 2.671875,
+          "params": {
+            "n_estimators": 40,
+            "min_samples_leaf": 3,
+            "max_depth": 10
+          },
+          "validation": {
+            "mae": 37.36118060675745,
+            "rmse": 136.15444158517815,
+            "wape": 0.4457324463712918
+          },
+          "test": {
+            "mae": 45.50668036008895,
+            "rmse": 138.56215164691164,
+            "wape": 0.4312743162895486
+          },
+          "batch_ms_per_record": 0.004841706924338908,
+          "model_kib": 2633.6416015625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 8.956889079062387,
+              "rmse": 21.941125580018987,
+              "wape": 0.5627814978058248
+            },
+            "Normal": {
+              "mae": 33.02069632805575,
+              "rmse": 81.98318982644031,
+              "wape": 0.48846342846128565
+            },
+            "Viral": {
+              "mae": 91.75870334584441,
+              "rmse": 221.85459713947535,
+              "wape": 0.4050997532795656
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "XGBoost",
+          "loss": "Poisson",
+          "extended": true,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales",
+            "click_growth",
+            "click_acceleration",
+            "recent_conversion",
+            "historical_deviation",
+            "remaining_hours"
+          ],
+          "name": "XGBoost · Poisson · com novos",
+          "train_seconds": 6.121821099999579,
+          "peak_rss_delta_mib": 34.09765625,
+          "params": {
+            "n_estimators": 160,
+            "max_depth": 7,
+            "learning_rate": 0.05
+          },
+          "validation": {
+            "mae": 39.32520190205263,
+            "rmse": 137.11459511162323,
+            "wape": 0.46916393334413375
+          },
+          "test": {
+            "mae": 47.76433571916847,
+            "rmse": 144.16080328893105,
+            "wape": 0.45267048853722586
+          },
+          "batch_ms_per_record": 0.003790776972657432,
+          "model_kib": 1408.9716796875,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 10.622886965427032,
+              "rmse": 22.63142546956894,
+              "wape": 0.6674598942393979
+            },
+            "Normal": {
+              "mae": 37.09128226347469,
+              "rmse": 78.75305098673753,
+              "wape": 0.5486781599165899
+            },
+            "Viral": {
+              "mae": 92.6674390022702,
+              "rmse": 233.24387065617097,
+              "wape": 0.4091116734221915
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "LightGBM",
+          "loss": "Poisson",
+          "extended": true,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales",
+            "click_growth",
+            "click_acceleration",
+            "recent_conversion",
+            "historical_deviation",
+            "remaining_hours"
+          ],
+          "name": "LightGBM · Poisson · com novos",
+          "train_seconds": 2.3940497000003234,
+          "peak_rss_delta_mib": 7.875,
+          "params": {
+            "num_leaves": 24,
+            "n_estimators": 100,
+            "learning_rate": 0.1
+          },
+          "validation": {
+            "mae": 36.56208063934064,
+            "rmse": 129.32754416171701,
+            "wape": 0.43619889369476067
+          },
+          "test": {
+            "mae": 45.178945436652825,
+            "rmse": 137.11765572110608,
+            "wape": 0.4281683183589
+          },
+          "batch_ms_per_record": 0.005212379227049058,
+          "model_kib": 269.0791015625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 9.583054624660825,
+              "rmse": 21.556329804834174,
+              "wape": 0.602124888185644
+            },
+            "Normal": {
+              "mae": 35.13573651538828,
+              "rmse": 83.28847682987909,
+              "wape": 0.5197504664744746
+            },
+            "Viral": {
+              "mae": 88.02018652789633,
+              "rmse": 218.71225842230368,
+              "wape": 0.38859480949375236
+            }
+          }
+        },
+        {
+          "stage": "during",
+          "family": "CatBoost",
+          "loss": "Poisson",
+          "extended": true,
+          "columns": [
+            "reach",
+            "engagement",
+            "historical_ctr",
+            "historical_conversion",
+            "hours",
+            "clicks",
+            "sales",
+            "click_growth",
+            "click_acceleration",
+            "recent_conversion",
+            "historical_deviation",
+            "remaining_hours"
+          ],
+          "name": "CatBoost · Poisson · com novos",
+          "train_seconds": 4.880640200000926,
+          "peak_rss_delta_mib": 0.9609375,
+          "params": {
+            "learning_rate": 0.025,
+            "iterations": 50,
+            "depth": 6
+          },
+          "validation": {
+            "mae": 59050.9250377935,
+            "rmse": 795047.129815925,
+            "wape": 704.4989705925633
+          },
+          "test": {
+            "mae": 78500.73285812068,
+            "rmse": 1081385.269853887,
+            "wape": 743.9643943201555
+          },
+          "batch_ms_per_record": 0.00031023349436512233,
+          "model_kib": 61.712890625,
+          "scenarios": {
+            "Baixa conversão": {
+              "mae": 15.42883441932937,
+              "rmse": 51.90919934616011,
+              "wape": 0.9694283882788906
+            },
+            "Normal": {
+              "mae": 62928.95721179355,
+              "rmse": 816828.1430362393,
+              "wape": 930.8857052493325
+            },
+            "Viral": {
+              "mae": 166119.45624922228,
+              "rmse": 1660156.1081838408,
+              "wape": 733.3903846467465
+            }
+          }
+        }
+      ]
+    }
+  },
+  "alerts": {
+    "producers": 90,
+    "alerts": 68,
+    "overloads": 60,
+    "true_positives": 60,
+    "precision": 0.8823529411764706,
+    "recall": 1.0,
+    "median_lead_hours": 12.0,
+    "in_advance": 60
+  },
+  "fallback": "Baseline · Estatístico · base",
+  "campaigns": [
+    1080,
+    240,
+    120,
+    360
+  ],
+  "versions": {
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "numpy": "2.3.2",
+    "pandas": "2.3.2"
+  }
+}
