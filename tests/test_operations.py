@@ -1,9 +1,12 @@
 import unittest
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from operations_backend import Worker
 from operations_store import Store
+from simulation import HORIZON
 from src.simulation.events import load_dataset
 
 
@@ -44,6 +47,26 @@ class OperationsTests(unittest.TestCase):
         self.assertFalse(final["running"])
         self.assertEqual(final["state"]["snapshots"][-1]["capacity"], 0)
         self.assertEqual(len(final["state"]["inferences"]), 25 * 30)
+
+    def test_public_replay_starts_and_restarts_with_all_campaigns(self):
+        data = self.worker.data
+        store = Store(self.store.path.with_name("public.sqlite3"))
+        with patch.dict("os.environ", {"YOUFLOW_PUBLIC": "true"}):
+            worker = Worker(store, data, lambda *args: 100, [], now=lambda: self.now)
+        for restart in (False, True):
+            if restart:
+                for _ in range(HORIZON):
+                    self.now = worker.clock.deadline
+                    worker.step()
+                self.assertEqual(worker.state.hour, HORIZON)
+                worker.updated = (datetime.now(UTC) - timedelta(seconds=31)).isoformat()
+                worker.step()
+            snapshot, _ = store.snapshot()
+            self.assertTrue(snapshot["copilot"]["public"])
+            self.assertEqual(snapshot["state"]["hour"], 0)
+            self.assertEqual(snapshot["state"]["scenario"], "Campanhas simultâneas")
+            self.assertEqual(set(snapshot["state"]["traffic"]), set(data.campaigns))
+            self.assertEqual(set(snapshot["state"]["operations"]), set(data.backlogs))
 
     def test_alert_record_and_future_capacity(self):
         self.now = 10

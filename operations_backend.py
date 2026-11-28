@@ -21,6 +21,8 @@ from src.simulation.engine import advance_replay, intervene, start_replay
 from src.simulation.events import load_dataset
 from src.simulation.scenarios import matches
 
+DEFAULT_SCENARIO = "Campanhas simultâneas"
+
 
 def timestamp():
     return datetime.now(UTC).isoformat(timespec="seconds")
@@ -51,7 +53,7 @@ class Worker:
                        (json.dumps({"error": "O backend reiniciou."}),))
             db.execute("""UPDATE copilot_jobs SET status='Indisponível',error='O backend reiniciou.'
                           WHERE status IN ('Pendente','Em andamento')""")
-            self.start("Demonstração YouFlow" if self.public else "Campanhas simultâneas", None, None)
+            self.start(DEFAULT_SCENARIO, None, None)
             self.publish(db)
 
     def start(self, scenario, producers, campaigns):
@@ -286,7 +288,7 @@ class Worker:
             if self.clock.due(self.now()):
                 self.advance()
             if self.public and self.state.hour == HORIZON and time.time() - datetime.fromisoformat(self.updated).timestamp() >= 30:
-                self.start("Demonstração YouFlow", None, None)
+                self.start(DEFAULT_SCENARIO, None, None)
             if pending or self.updated != getattr(self, "published_update", None) or self.state.hour != getattr(
                 self, "published_hour", None
             ):
